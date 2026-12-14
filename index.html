@@ -115,13 +115,21 @@
   .thanks{display:none;margin:14px auto 0;max-width:560px;background:var(--good-bg);color:var(--good-ink);border:1px solid #bfe8d0;border-radius:10px;padding:10px 14px;font-weight:600}
   .thanks.on{display:block}
 
+  dialog{border:0;border-radius:16px;box-shadow:var(--shadow);padding:26px;max-width:420px;width:calc(100% - 40px)}
+  dialog::backdrop{background:rgba(15,28,46,.45)}
+  dialog h2{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+  dialog p{margin:0 0 14px;color:var(--ink-2);font-size:14.5px;text-wrap:pretty}
+  dialog input{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}
+  dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+  dialog .secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
   @media(max-width:680px){
     .why{grid-template-columns:1fr}
     .hero{padding:44px 0 28px}
     .nav a.cta{display:none}
   }
   @media print{
-    header,.hero,.why-sec,.toolbar,.tabs,.foot,.btn{display:none!important}
+    header,.hero,.why-sec,.toolbar,.tabs,.foot,.btn,dialog{display:none!important}
     body{background:#fff}
     .tool{border:0;box-shadow:none}
     .panel{background:#fff}
@@ -208,6 +216,19 @@
     </footer>
   </div>
 </main>
+
+<dialog id="lead-dialog">
+  <form id="lead-form">
+    <h2>Antes de imprimir</h2>
+    <p>Déjame tu email y te envío también la checklist completa en PDF. Sin spam, solo esto.</p>
+    <input type="email" name="email" placeholder="Tu email" required aria-label="Email">
+    <input type="tel" name="phone" placeholder="WhatsApp (opcional)" aria-label="WhatsApp">
+    <div class="row">
+      <button type="button" class="btn secondary" id="lead-cancel">Cancelar</button>
+      <button type="submit" class="btn">Imprimir ahora</button>
+    </div>
+  </form>
+</dialog>
 
 <script>
 const DATA = {
@@ -355,7 +376,31 @@ function updateProgress(){
   else { readEl.className="readout win"; readEl.textContent = `✓ Los ${total} puntos están listos. Tienes cobertura y documentación impecable para ${d.label.toLowerCase()}.`; }
 }
 
-document.getElementById("print").onclick = ()=>window.print();
+document.getElementById("print").onclick = ()=>{
+  if (localStorage.getItem("cr_lead")) { window.print(); return; }
+  document.getElementById("lead-dialog").showModal();
+};
+document.getElementById("lead-cancel").onclick = ()=>document.getElementById("lead-dialog").close();
+document.getElementById("lead-form").addEventListener("submit", async (ev)=>{
+  ev.preventDefault();
+  const fd = new FormData(ev.target);
+  try{
+    await fetch("https://api.web3forms.com/submit",{
+      method:"POST",
+      headers:{"content-type":"application/json",accept:"application/json"},
+      body:JSON.stringify({
+        access_key:"381f901f-cc00-4692-a5e2-96674830c50b",
+        subject:"Lead ClaimReady (PDF)",
+        from_name:"ClaimReady",
+        email:fd.get("email")||"",
+        phone:fd.get("phone")||""
+      })
+    });
+  }catch(e){ /* si falla la red no bloqueamos la impresión */ }
+  localStorage.setItem("cr_lead", String(fd.get("email")||"1"));
+  document.getElementById("lead-dialog").close();
+  window.print();
+});
 document.getElementById("reset").onclick = ()=>{
   if(confirm("¿Reiniciar tu progreso en esta lista?")){ setChecked(current,[]); render(); }
 };
