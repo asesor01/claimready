@@ -108,6 +108,13 @@
   .foot{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);font-size:14px}
   .foot .big{color:var(--ink-2);font-size:15px;max-width:640px;margin:0 0 14px}
 
+  .leadform{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px auto 0;max-width:560px}
+  .leadform input:not([type="hidden"]):not([type="checkbox"]){flex:1 1 180px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  .leadform input:focus-visible{border-color:var(--brand-2)}
+  .leadform button{flex:0 0 auto}
+  .thanks{display:none;margin:14px auto 0;max-width:560px;background:var(--good-bg);color:var(--good-ink);border:1px solid #bfe8d0;border-radius:10px;padding:10px 14px;font-weight:600}
+  .thanks.on{display:block}
+
   @media(max-width:680px){
     .why{grid-template-columns:1fr}
     .hero{padding:44px 0 28px}
@@ -137,6 +144,17 @@
       <h1>Tu póliza oculta las reglas que deciden<br><span class="u">si tu reclamo realmente se paga.</span></h1>
       <p class="sub">Nadie te entrena al contratar un seguro. Descubres lo que debías hacer (las fotos, las fechas, las pruebas) únicamente después de que un reclamo es rechazado. ClaimReady cambia las reglas: una lista de verificación en español que completas <em>esta misma semana</em> para garantizar que cualquier siniestro futuro sea 100% provable.</p>
       <a class="btn" href="#tool">Crear mi checklist de preparación →</a>
+      <form class="leadform" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="381f901f-cc00-4692-a5e2-96674830c50b">
+        <input type="hidden" name="subject" value="Nuevo lead ClaimReady">
+        <input type="hidden" name="from_name" value="ClaimReady">
+        <input type="hidden" name="redirect" value="https://asesor01.github.io/claimready/?enviado=1">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <input type="email" name="email" placeholder="Tu email para recibir la checklist completa" required aria-label="Email">
+        <input type="tel" name="phone" placeholder="WhatsApp (opcional)" aria-label="WhatsApp">
+        <button type="submit" class="btn">Enviarme la checklist</button>
+      </form>
+      <p class="thanks" id="thanks">¡Listo! Revisa tu correo: te envío la checklist completa en breve.</p>
       <div class="trust">Gratis · Sin registros · Nada sale de tu navegador · Imprime y guarda</div>
     </section>
   </div>
@@ -358,6 +376,11 @@ document.getElementById("emailMe").onclick = ()=>{
 };
 
 render();
+
+if (new URLSearchParams(location.search).get("enviado") === "1") {
+  const thanks = document.getElementById("thanks");
+  if (thanks) thanks.classList.add("on");
+}
 </script>
 </body>
 </html>
