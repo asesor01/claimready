@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClaimReady — Haz que tu seguro realmente pague cuando lo necesites</title>
+<meta name="description" content="Las aseguradoras ocultan las reglas que deciden si tu reclamo es pagado. ClaimReady convierte tu nueva póliza en una lista de verificación sencilla para garantizar que tu siniestro sea 100% provable." />
+<meta name="theme-color" content="#12447a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312447a'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --ink:#0f1c2e; --ink-2:#33475b; --mut:#586a7d; --line:#e2e8f0;
+    --bg:#f7f9fc; --card:#ffffff; --brand:#12447a; --brand-2:#1e6fd0;
+    --amber:#e08a1e; --amber-ink:#985f0e; --good:#1f9d63; --good-ink:#137a49; --good-bg:#e8f6ee;
+    --shadow:0 1px 2px rgba(15,28,46,.06),0 8px 24px rgba(15,28,46,.06);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  :where(a,button,input,.tab,.linkbtn):focus-visible{outline:2.5px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(247,249,252,.85);
+    backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-size:19px}
+  .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    display:grid;place-items:center;color:#fff;font-size:15px}
+  .nav a.cta{background:var(--brand);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px}
+  .nav a.cta:hover{background:#0d3763;text-decoration:none}
+
+  .hero{padding:64px 0 40px;text-align:center}
+  .kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--amber-ink);background:#fbf1e0;padding:5px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;font-weight:820;text-wrap:balance}
+  h1 .u{background:linear-gradient(180deg,transparent 62%,#fbe0b6 62%)}
+  .sub{font-size:clamp(17px,2.4vw,20px);color:var(--ink-2);max-width:640px;margin:0 auto 28px}
+  .btn{display:inline-block;cursor:pointer;border:0;font:inherit;font-weight:700;
+    background:var(--brand);color:#fff;padding:14px 26px;border-radius:11px;box-shadow:var(--shadow);
+    transition:background .18s var(--ease),transform .18s var(--ease)}
+  .btn:hover{background:#0d3763;text-decoration:none}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:#fff;border-color:#cbd5e1}
+  .trust{margin-top:16px;font-size:13.5px;color:var(--mut)}
+
+  section{padding:44px 0}
+  .lede{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
+  h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .why .c{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+    transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+  .why .c:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,28,46,.06),0 12px 30px rgba(15,28,46,.09)}
+  .why .c b{display:block;margin-bottom:6px;font-size:16px}
+  .why .c p{margin:0;color:var(--ink-2);font-size:14.5px;text-wrap:pretty}
+
+  /* tool */
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .tool .top{padding:24px 24px 4px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 20px}
+  .tab{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:10px 15px;border-radius:10px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;
+    transition:border-color .15s var(--ease),background .15s var(--ease),color .15s var(--ease)}
+  .tab:hover{border-color:#cbd5e1}
+  .tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .tab .em{font-size:15px}
+
+  .panel{border-top:1px solid var(--line);padding:22px 24px 8px;background:#fbfcfe}
+  .paneltitle{display:flex;flex-direction:column;gap:3px;margin-bottom:4px}
+  .paneltitle h3{margin:0;font-size:19px;letter-spacing:-.01em}
+  .paneltitle .n{font-size:13.5px;color:var(--mut);max-width:64ch;text-wrap:pretty}
+  .progwrap{margin:14px 0 6px}
+  .progbar{height:9px;background:#eaeef4;border-radius:999px;overflow:hidden}
+  .progfill{height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--good));transition:width .45s var(--ease)}
+  .readout{margin:10px 0 4px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+  .readout.win{color:var(--good-ink)}
+
+  ul.items{list-style:none;margin:12px 0 4px;padding:0}
+  li.item{display:flex;gap:13px;padding:14px 0;border-top:1px solid var(--line)}
+  li.item:first-child{border-top:0}
+  .cb{flex:0 0 auto;margin-top:2px}
+  .cb input{position:absolute;opacity:0;width:22px;height:22px;cursor:pointer}
+  .box{width:22px;height:22px;border:2px solid #c3cfdd;border-radius:6px;display:grid;place-items:center;
+    transition:.12s;color:#fff;font-size:14px;font-weight:800}
+  .cb input:checked + .box{background:var(--good);border-color:var(--good)}
+  .cb input:focus-visible + .box{outline:2px solid var(--brand-2);outline-offset:2px}
+  .item .txt b{display:block;font-size:15.5px;transition:.12s}
+  .cb input:checked ~ .txt b{color:var(--mut);text-decoration:line-through}
+  .item .txt p{margin:3px 0 0;color:var(--ink-2);font-size:14px}
+  .item .txt p .lab{color:var(--amber-ink);font-weight:700}
+  .disclaim{margin:16px 0 2px;padding-top:13px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut)}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+    padding:16px 24px 22px;border-top:1px solid var(--line)}
+  .toolbar .small{font-size:13px;color:var(--mut)}
+  .linkbtn{background:none;border:0;font:inherit;color:var(--brand-2);cursor:pointer;font-weight:600;padding:0}
+  .linkbtn:hover{text-decoration:underline}
+  .toolbar-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+  .foot{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);font-size:14px}
+  .foot .big{color:var(--ink-2);font-size:15px;max-width:640px;margin:0 0 14px}
+
+  @media(max-width:680px){
+    .why{grid-template-columns:1fr}
+    .hero{padding:44px 0 28px}
+    .nav a.cta{display:none}
+  }
+  @media print{
+    header,.hero,.why-sec,.toolbar,.tabs,.foot,.btn{display:none!important}
+    body{background:#fff}
+    .tool{border:0;box-shadow:none}
+    .panel{background:#fff}
+    li.item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="mark">✓</span>ClaimReady</div>
+    <a class="cta" href="#tool">Crear mi checklist</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="kick">Lo que las aseguradoras no te dicen de antemano</span>
+      <h1>Tu póliza oculta las reglas que deciden<br><span class="u">si tu reclamo realmente se paga.</span></h1>
+      <p class="sub">Nadie te entrena al contratar un seguro. Descubres lo que debías hacer (las fotos, las fechas, las pruebas) únicamente después de que un reclamo es rechazado. ClaimReady cambia las reglas: una lista de verificación en español que completas <em>esta misma semana</em> para garantizar que cualquier siniestro futuro sea 100% provable.</p>
+      <a class="btn" href="#tool">Crear mi checklist de preparación →</a>
+      <div class="trust">Gratis · Sin registros · Nada sale de tu navegador · Imprime y guarda</div>
+    </section>
+  </div>
+
+  <div class="wrap why-sec">
+    <section>
+      <p class="lede">Por qué existe esto</p>
+      <h2>El sistema está diseñado al revés a propósito</h2>
+      <div class="why">
+        <div class="c"><b>Te lo entregan, no te enseñan</b><p>Las reglas viven en un folleto legal redactado por abogados. Legalmente "fuiste notificado". En la práctica, nadie lo lee hasta que es demasiado tarde.</p></div>
+        <div class="c"><b>Tu agente no te asesorará en esto</b><p>Los agentes venden y administran pólizas. Los siniestros mejor documentados y fáciles de cobrar perjudican el margen de la aseguradora. Nadie te prepara.</p></div>
+        <div class="c"><b>Aprendes al momento del siniestro</b><p>El instante en que requieres evidencia es cuando descubres que no la tienes: la foto funcionando, la fecha confiable, el recibo. Ahí comienza el rechazo.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap" id="tool">
+    <section>
+      <p class="lede">Hazlo ahora, una sola vez</p>
+      <h2>Construye tu lista de verificación de preparación</h2>
+      <p class="sub" style="margin:6px 0 22px;text-align:left">Selecciona el tipo de cobertura que acabas de adquirir. Cada ítem te explica <em>por qué importa al momento del siniestro</em>. Marca tus avances; todo se guarda en tu navegador.</p>
+
+      <div class="tool">
+        <div class="top" style="padding-bottom:0"></div>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="panel">
+          <div class="paneltitle">
+            <h3 id="panelTitle"></h3>
+            <span class="n" id="panelCount"></span>
+          </div>
+          <div class="progwrap"><div class="progbar"><div class="progfill" id="progfill"></div></div></div>
+          <div class="readout" id="readout"></div>
+          <ul class="items" id="items"></ul>
+          <p class="disclaim">Orientación general — los términos reales de tu póliza prevalecen. Herramienta educativa, no asesoría legal ni de seguros.</p>
+        </div>
+        <div class="toolbar">
+          <span class="small">Guardado en este dispositivo. <button class="linkbtn" id="reset">Reiniciar</button></span>
+          <div class="toolbar-actions">
+            <button class="btn ghost" id="emailMe">📧 Enviarme por correo</button>
+            <button class="btn" id="print">🖨 Imprimir / Guardar PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <footer class="foot">
+      <p class="big"><strong>Creado porque un siniestro real fue rechazado.</strong> Un objetivo de cámara en perfecto estado, una póliza con dos semanas de vigencia y ninguna prueba fechada de que funcionaba mientras estaba cubierta. Cada punto de estas listas es una falla real que alguien sufrió. Prepárate antes de necesitarlo.</p>
+      <p>ClaimReady es puramente educativo y no constituye asesoría legal ni de seguros. Revisa siempre tu póliza y confirma los detalles con tu asegurador. Libre y abierto. Nada de lo que marques aquí se sube a ningún servidor.</p>
+    </footer>
+  </div>
+</main>
+
+<script>
+const DATA = {
+  valuables: {
+    label:"Valores Programados", emoji:"📷",
+    blurb:"Cámaras, lentes, drones, gimbales, instrumentos, joyas, relojes, e-bikes — artículos de alto valor, propensos a siniestros y los más difíciles de probar que funcionaban antes de la pérdida.",
+    items:[
+      ["Fotografía cada artículo en buen estado — ahora mismo","Esta toma base es lo único que prueba que el equipo estaba intacto antes del daño. Sin ella, la aseguradora puede alegar que el desperfecto era anterior a tu cobertura."],
+      ["Demuestra que realmente FUNCIONA — no solo que existe: graba un video corto o toma de prueba USANDO el equipo","Una foto de un lente prueba que lo posees; una foto tomada A TRAVÉS de ese lente prueba que funcionaba. Haz el equivalente para todo: unos segundos del drone volando, el gimbal estabilizando, la batería encendiendo el dispositivo, el obturador disparando, el micrófono grabando. La diferencia entre 'ya estaba roto' y un accidente cubierto se decide teniendo pruebas fechadas de su funcionamiento."],
+      ["Corrige el reloj y la zona horaria de tu cámara/teléfono antes de tomar fotos y clips","Fechas incorrectas en tus dispositivos arruinan tus propias fotos como prueba. Una foto o video con fecha errónea no puede situar la pérdida dentro de tu ventana de cobertura."],
+      ["Respalda las fotos en la nube (Google Photos, iCloud, etc.)","La fecha de subida del servidor constituye una marca temporal inalterable — prueba independiente de cuándo el equipo seguía operativo."],
+      ["Fotografía cada número de serie de forma legible","Los seriales identifican exactamente el artículo asegurado en un reclamo y vinculan tu prueba de valor con lo que se perdió."],
+      ["Guarda recibos y comprobantes de propiedad en un solo lugar","Debes demostrar la propiedad y su valor. ¿Fue un regalo? Obtén una carta firmada por quien lo compró."],
+      ["Lee tu página de declaraciones: límite de clase, tope por artículo y deducible","Conoce tus coberturas reales antes de necesitarlas; muchos endosos de valores programados limitan los artículos individuales más de lo esperado."],
+      ["Comprende qué cubre y qué excluye: el daño accidental suele pagarse; el desgaste, fallas mecánicas y defectos de fábrica usualmente no","La categorización del siniestro define si se indemniza. 'Dejó de funcionar' se cataloga como excluido; 'se cayó y rompió' como cubierto."],
+      ["Anota la fecha de INICIO de tu cobertura — evita transportar equipos de alto valor durante baches de cobertura","Un daño previo a la vigencia no está cubierto. Activar cobertura y reportar un siniestro de inmediato atrae fiscalización adicional."],
+      ["Para equipos costosos en viajes de riesgo, vuelve a probarlos en video antes de partir","Tu prueba inicial demuestra que funcionaba hace meses, pero no el día anterior al viaje. Un clip fresco reduce esa ventana de meses a horas, evitando que un accidente en tránsito sea desestimado como desgaste gradual o falla mecánica."],
+      ["Conoce el reloj del siniestro — reporta la pérdida de inmediato y presenta la prueba de pérdida a tiempo","La mayoría de pólizas exige notificación pronta ('tan pronto como sea practicable'), seguida de una declaración jurada dentro de plazos estrictos (ej. 60 días). Incumplirlos anula el pago."],
+      ["Nunca ocultes información ni adivines en un reclamo — responde con la verdad, 'no lo sé' es completamente válido","Ocultar un hecho material puede anular tu póliza completa. La honestidad es la mejor protección frente a acusaciones de fraude."],
+    ]
+  },
+  renters:{
+    label:"Hogar / Inquilinos", emoji:"🏠",
+    blurb:"Todo lo que posees dentro de tu hogar — robo, incendio, daños por agua.",
+    items:[
+      ["Haz un recorrido en video habitación por habitación de todo lo que posees, debidamente narrado","Un inventario en video fechado es la prueba de pérdida más rápida y creíble tras un incendio o robo."],
+      ["Conserva recibos de artículos costosos y seriales de electrónicos","Prueba el valor y la identidad, los dos pilares de cualquier reclamo de alto valor."],
+      ["Fotografía los números de serie en televisores, laptops y electrodomésticos","Los reclamos por robo y la recuperación policial dependen de identificadores precisos."],
+      ["Lee tu página de declaraciones: límite de contenidos, deducibles y sublímites especiales","Joyas, electrónicos y efectivo suelen tener topes sorpresivamente bajos; podrías estar subasegurado."],
+      ["Verifica el costo de reposición vs. el valor real en efectivo (ACV)","El ACV paga el valor depreciado, lo cual suele ser una desagradable sorpresa. El costo de reposición es lo que realmente necesitas."],
+      ["Almacena tu inventario fuera del sitio o en la nube","Un incendio destruye la casa y el inventario en papel dentro del cajón. Tu prueba debe sobrevivir al siniestro."],
+      ["Conoce las reglas de robo: repórtalo a la policía de inmediato y guarda el número de reporte","El reporte policial es requisito casi invariable para cobrar un reclamo por robo, y debes notificar a la aseguradora con prontitud."],
+      ["Ten presente que inundaciones y terremotos suelen estar excluidos","Requieren pólizas separadas. Asumir cobertura para estos riesgos es cómo la gente lo pierde todo dos veces."],
+    ]
+  },
+  auto:{
+    label:"Automóvil", emoji:"🚗",
+    blurb:"Tu vehículo — accidentes, robo, cristales, clima.",
+    items:[
+      ["Fotografía el estado actual de tu auto (todos los ángulos, odómetro, interior) con fecha","Un registro base desarma disputas de 'ese golpe ya estaba ahí' en cualquier siniestro posterior."],
+      ["Conoce tus coberturas: responsabilidad civil vs. colisión vs. comprensiva — y sus deducibles","Cada cobertura responde a siniestros distintos. Desconocelas genera falsas expectativas de pago."],
+      ["Mantén tu tarjeta de seguro y número de póliza accesibles en el teléfono","Los necesitarás de inmediato en el lugar de un accidente, cuando menos querrás buscar papeles."],
+      ["Domina el protocolo ante un accidente: seguridad primero, luego fotos de cada vehículo, la escena, placas y datos del otro conductor","La evidencia capturada en el sitio es la base del reclamo. Diez minutos ahí ahorran diez horas de disputas."],
+      ["Verifica si cuentas con cobertura de auto de alquiler, asistencia en carretera y conductor no asegurado","Estas carencias solo se hacen notar en el peor momento posible. Revísalas ahora."],
+      ["Reporta con prontitud — las demoras prolongadas pueden invalidar el reclamo","Las pólizas exigen aviso oportuno; postergarlo otorga argumentos a la aseguradora para rechazarlo."],
+      ["Conoce tu cobertura de cristales y parabrisas — suele regirse por normas específicas","La reparación de lunas a menudo tiene deducibles reducidos o cero; saberlo evita gastos innecesarios."],
+    ]
+  },
+  travel:{
+    label:"Viajes", emoji:"✈️",
+    blurb:"Seguro de viaje — cancelación, demoras, asistencia médica, equipaje.",
+    items:[
+      ["Conoce qué está cubierto exactamente: cancelación, demora, gastos médicos, equipaje — y sus topes","Son coberturas independientes con reglas propias. El 'seguro de viaje' no es un bloque único."],
+      ["Conserva cada recibo y confirmación (vuelos, hoteles, excursiones)","Los reclamos por costo de viaje se pagan contra comprobantes de gastos prepagos y no reembolsables."],
+      ["Antes de partir, graba en video el equipo que llevas funcionando — no solo una foto","Los reclamos por equipaje exigen probar que el artículo existía y operaba. Un clip fechado en casa es lo que vence al argumento de 'ya venía roto'."],
+      ["Lleva cámaras, laptops y electrónicos en el equipaje de mano — suelen estar excluidos en el equipaje facturado","Esta brecha específica descarta siniestros reales: aerolíneas y aseguradoras rechazan electrónicos en maletas documentadas."],
+      ["Conoce el plazo para daños de equipaje — notifica a la aerolínea por escrito antes de salir del aeropuerto si es posible","El Convenio de Montreal otorga hasta 7 días para daños en vuelos internacionales; las reglas domésticas son aún más breves. Perder el plazo anula el reclamo."],
+      ["Guarda los detalles de asistencia médica y la línea de emergencia 24/7","Algunos tratamientos exigen preautorización; ese número telefónico es tu primer contacto antes de pagar."],
+      ["Documenta cualquier demora o cancelación con el aviso oficial de la aerolínea y marcas de tiempo","El respaldo documental —y no tu memoria— es sobre lo que se construye el reembolso por retraso."],
+    ]
+  },
+  medical:{
+    label:"Asistencia Médica Internacional", emoji:"🏥",
+    blurb:"Salud internacional y gastos médicos mayores — hospitalizaciones, cirugías, emergencias y reembolsos.",
+    items:[
+      ["Solicita preautorización médica antes de cualquier internación o procedimiento no urgente","La gran mayoría de pólizas internacionales exige preautorización para hospitalizaciones y cirugías programadas. Omitirlo puede resultar en penalizaciones severas o rechazo total."],
+      ["Obtén del médico un informe clínico detallado con diagnóstico y códigos CIE-10","Las aseguradoras rechazan reembolsos si el diagnóstico es ambiguo o si no demuestra claramente que no se trata de una condición preexistente no declarada."],
+      ["Exige facturas fiscales desglosadas por concepto y comprobantes de pago originales","Las aseguradoras no pagan sobre recibos globales o estimados ('facturas globales sin detalle'). Cada cargo médico, de farmacia o laboratorio debe estar individualizado."],
+      ["Conserva siempre la receta médica original y las órdenes de exámenes de laboratorio o imagenología","Sin la prescripción médica previa, la compra de farmacia o los estudios de alta complejidad se consideran gastos no justificados médicamente."],
+      ["Solicita la historia clínica completa de urgencias si fuiste atendido por una emergencia médica","El departamento médico auditor revisará los antecedentes inmediatos para descartar exclusiones de póliza o preexistencias ocultas."],
+      ["Respeta estrictamente el plazo límite para presentar tu solicitud de reembolso (usualmente 30 a 90 días)","Presentar la documentación fuera del plazo contractual establecido en las Condiciones Generales extingue el derecho al reembolso sin excepción."],
+      ["Conserva partes de vuelo, certificados y facturas de hotel en caso de evacuación médica o acompañante","Estos beneficios especiales de pólizas internacionales requieren aprobación por escrito y comprobantes logísticos exactos para activar el desembolso."],
+      ["Declara si cuentas con otro seguro médico concurrente (Coordinación de Beneficios)","Las pólizas internacionales exigen informar sobre la concurrencia de seguros públicos o privados para aplicar la correspondiente proporción de pago."],
+    ]
+  }
+};
+
+const order = ["valuables","renters","auto","travel","medical"];
+const tabsEl = document.getElementById("tabs");
+const itemsEl = document.getElementById("items");
+const titleEl = document.getElementById("panelTitle");
+const countEl = document.getElementById("panelCount");
+const fillEl = document.getElementById("progfill");
+const readEl = document.getElementById("readout");
+let current = localStorage.getItem("cr_current_es") || "valuables";
+
+function storeKey(cat){ return "cr_es_"+cat; }
+function getChecked(cat){
+  try{ return JSON.parse(localStorage.getItem(storeKey(cat))||"[]"); }catch(e){ return []; }
+}
+function setChecked(cat,arr){
+  try{ localStorage.setItem(storeKey(cat), JSON.stringify(arr)); }catch(e){}
+}
+
+function renderTabs(){
+  tabsEl.innerHTML = "";
+  order.forEach(cat=>{
+    const d = DATA[cat];
+    const b = document.createElement("button");
+    b.className="tab"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", cat===current ? "true":"false");
+    b.innerHTML = `<span class="em">${d.emoji}</span>${d.label}`;
+    b.onclick = ()=>{ current=cat; localStorage.setItem("cr_current_es",cat); render(); };
+    tabsEl.appendChild(b);
+  });
+}
+
+function render(){
+  renderTabs();
+  const d = DATA[current];
+  const checked = getChecked(current);
+  titleEl.textContent = d.label;
+  countEl.textContent = d.blurb;
+  itemsEl.innerHTML = "";
+  d.items.forEach((it,i)=>{
+    const li = document.createElement("li");
+    li.className="item";
+    const isOn = checked.includes(i);
+    li.innerHTML =
+      `<label class="cb"><input type="checkbox" ${isOn?"checked":""} aria-label="${it[0].replace(/"/g,'&quot;')}"><span class="box">✓</span></label>`+
+      `<div class="txt"><b>${it[0]}</b><p><span class="lab">Por qué importa:</span> ${it[1]}</p></div>`;
+    const input = li.querySelector("input");
+    input.addEventListener("change", ()=>{
+      let arr = getChecked(current);
+      if(input.checked){ if(!arr.includes(i)) arr.push(i); }
+      else { arr = arr.filter(x=>x!==i); }
+      setChecked(current,arr);
+      updateProgress();
+      render();
+    });
+    itemsEl.appendChild(li);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const d = DATA[current];
+  const checked = getChecked(current);
+  const total = d.items.length;
+  const done = checked.filter(i=>i<total).length;
+  const pct = Math.round(done/total*100);
+  fillEl.style.width = pct+"%";
+  if(done===0){ readEl.className="readout"; readEl.textContent = `0 de ${total} completados — comienza por el primer punto, es el que más importa.`; }
+  else if(done<total){ readEl.className="readout"; readEl.textContent = `${done} de ${total} completados (${pct}%). Continúa — cada punto evitas un rechazo potencial.`; }
+  else { readEl.className="readout win"; readEl.textContent = `✓ Los ${total} puntos están listos. Tienes cobertura y documentación impecable para ${d.label.toLowerCase()}.`; }
+}
+
+document.getElementById("print").onclick = ()=>window.print();
+document.getElementById("reset").onclick = ()=>{
+  if(confirm("¿Reiniciar tu progreso en esta lista?")){ setChecked(current,[]); render(); }
+};
+
+document.getElementById("emailMe").onclick = ()=>{
+  const d = DATA[current];
+  const checked = getChecked(current);
+  const total = d.items.length;
+  const done = checked.filter(i=>i<total).length;
+  const lines = d.items.map((it,i)=> (checked.includes(i) ? "[x] " : "[ ] ") + it[0]);
+  const subject = `Mi checklist ClaimReady — ${d.label} (${done}/${total} listos)`;
+  const body =
+    `Mi lista de verificación ClaimReady para ${d.label}. ${done} de ${total} completados.\n\n` +
+    lines.join("\n") +
+    `\n\nHerramienta original:\nhttps://github.com/asesor01/-omni-agent-production-suite\n\n` +
+    `Guarda esto — un reclamo futuro vale exactamente tanto como las pruebas recolectadas antes del siniestro.`;
+  window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
+
+render();
+</script>
+</body>
+</html>
